@@ -22,3 +22,4 @@ These commands have the following design criteria;
 
 9. Even if a command fails, it may be appropriate to STILL return an object to keep larger workflows from failing. i.e. If I want to create a new Initiator group for the current host, and that initiator group already exists, then I can return an error, but I should ALSO return the object of the existing initiator group. In this way, If I run the command "New-NimInitiatorGroup | New-NimInitiator" then the second command can still successfully operate.
 
+10. All commands should have a inline help that tells you at the minimum what options have been added above and beyond the original commands option. The help should also reference the commands that it is replacing if it is designed as a compatible replacement for an original command. Note that not ALL commands will be replacement commands, some commands will be added for troubleshooting, or to add new functionality that doesnt map to any existing functionality.
